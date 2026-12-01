@@ -37,7 +37,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/login", "/api/registro", "/error").permitAll()
                         // El catálogo (home y products.html) se ve sin iniciar sesión
-                        .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/productos/**", "/api/categorias/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated() //Deny by default
                 )
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
