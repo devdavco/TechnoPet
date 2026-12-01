@@ -32,7 +32,11 @@ class SectionHero extends HTMLElement {
       .map(
         (item, index) => `
           <div class="carousel-item ${index === 0 ? "active" : ""}">
-            <img src="${item.img}" class="d-block w-100 rounded-3" alt="${item.description}" />
+            <!-- Marco con la misma proporción para todas las imágenes -->
+            <div class="hero-slide">
+              <div class="hero-slide-bg" style="background-image: url('${item.img}')" aria-hidden="true"></div>
+              <img src="${item.img}" class="hero-slide-img" alt="${item.description}" />
+            </div>
           </div>`,
       )
       .join("");
@@ -53,7 +57,7 @@ class SectionHero extends HTMLElement {
           </div>
         </div>
         <div class="col-md-5 col-lg-5">
-          <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+          <div id="carouselExampleAutoplaying" class="carousel slide hero-carousel" data-bs-ride="carousel">
             <div class="carousel-inner">
               ${slides}
             </div>

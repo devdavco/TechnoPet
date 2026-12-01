@@ -540,3 +540,52 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================
+   Carrusel del hero (home)
+   Todas las diapositivas tienen el mismo tamaño aunque las imágenes
+   tengan proporciones distintas: la imagen se muestra completa (contain)
+   y el espacio sobrante se rellena con la misma imagen desenfocada.
+========================= */
+.hero-carousel {
+  border-radius: var(--bs-border-radius-lg, 0.5rem);
+  overflow: hidden;
+  box-shadow: 0 0.5rem 1.5rem rgba(10, 63, 64, 0.15);
+}
+
+.hero-slide {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-brand-primary);
+}
+
+/* Fondo: la misma imagen ampliada y desenfocada */
+.hero-slide-bg {
+  position: absolute;
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) brightness(0.85);
+  transform: scale(1.1);
+}
+
+/* Imagen principal: completa, centrada y sin deformarse */
+.hero-slide-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Flechas visibles sobre cualquier imagen */
+.hero-carousel .carousel-control-prev-icon,
+.hero-carousel .carousel-control-next-icon {
+  background-color: rgba(10, 63, 64, 0.55);
+  border-radius: 50%;
+  background-size: 55%;
+  width: 2.5rem;
+  height: 2.5rem;
+}
