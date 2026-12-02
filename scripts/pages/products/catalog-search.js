@@ -33,7 +33,7 @@ export function buscarProductos(productos, texto) {
 class CatalogSearch extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
-      <div class="catalog-search-bar">
+      <div class="catalog-search-bar bg-body-tertiary">
         <div class="container d-flex align-items-center justify-content-between gap-3 py-3">
           <form role="search" class="catalog-search-form d-flex flex-grow-1">
             <label for="catalog-search-input" class="visually-hidden">Buscar productos</label>
