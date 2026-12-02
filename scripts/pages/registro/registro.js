@@ -1,5 +1,12 @@
 import { apiFetch } from "../../../services/api.js";
+import { iniciarSesion, obtenerSesion } from "../../auth/auth.js";
 import { validarRegistro } from "./validar-registro.js";
+
+// Si ya hay sesión iniciada, no mostramos el registro
+const sesionActual = obtenerSesion();
+if (sesionActual) {
+  window.location.replace(sesionActual.rol === "admin" ? "./admin.html" : "./index.html");
+}
 
 const form = document.getElementById("registro-form");
 const mensaje = document.getElementById("registro-mensaje");
@@ -73,10 +80,17 @@ form.addEventListener("submit", async (evento) => {
     contrasena: datos.password,
   };
 
+  // Evita que un doble clic intente crear la cuenta dos veces
+  const botonEnviar = form.querySelector('button[type="submit"]');
+  botonEnviar.disabled = true;
+  botonEnviar.textContent = "Creando cuenta...";
+
   let creado;
   try {
     creado = await apiFetch("/registro", { method: "POST", body: usuario });
   } catch (error) {
+    botonEnviar.disabled = false;
+    botonEnviar.textContent = "Crear cuenta";
     if (error.status === 400) {
       // El backend responde 400 cuando el correo ya está registrado
       mostrarErrores({ email: error.message });
@@ -87,6 +101,30 @@ form.addEventListener("submit", async (evento) => {
     return;
   }
 
+  // Cuenta creada: iniciamos sesión automáticamente con el mismo correo y contraseña.
+  // Sin "recordarme" (sessionStorage), igual que el login por defecto.
+  mostrarMensaje(`¡Cuenta creada con éxito, ${creado.nombre}! Iniciando sesión...`, "success");
+
+  let rol = null;
+  try {
+    rol = await iniciarSesion(datos.email, datos.password, false);
+  } catch (error) {
+    console.error("No se pudo iniciar sesión automáticamente:", error);
+  }
+
   limpiarFormulario();
-  mostrarMensaje(`¡Cuenta creada con éxito, ${creado.nombre}! Ya puedes iniciar sesión.`, "success");
+
+  if (rol) {
+    // Si el usuario venía a finalizar una compra, el carrito sigue guardado y puede continuar
+    window.location.href = rol === "admin" ? "./admin.html" : "./index.html";
+    return;
+  }
+
+  // Si el inicio de sesión automático falla, la cuenta ya existe: lo mandamos al login
+  botonEnviar.disabled = false;
+  botonEnviar.textContent = "Crear cuenta";
+  mostrarMensaje(`¡Cuenta creada con éxito, ${creado.nombre}! Inicia sesión para continuar.`, "success");
+  setTimeout(() => {
+    window.location.href = "./login.html";
+  }, 2000);
 });

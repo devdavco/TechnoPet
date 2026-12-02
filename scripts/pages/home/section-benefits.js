@@ -43,7 +43,7 @@ class SectionBenefits extends HTMLElement {
       .join("");
 
     this.innerHTML = `
-        <div class="row g-4 g-md-0 p-3 p-md-5 bg-white rounded-4">
+        <div class="row mx-0 g-4 g-md-0 p-3 p-md-5 bg-white rounded-4">
         ${benefitsList}
         </div>
     `;

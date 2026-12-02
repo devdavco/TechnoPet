@@ -408,6 +408,25 @@ Los estilos propios están en `css/` y se cargan **después de Bootstrap** para 
 
 Clases utilitarias propias frecuentes: `.bg-neutral-cream`, `.bg-color-primary`, `.bg-color-secondary`, `.color-primary`, `.color-neutral-dark`, `.eyebrow`, `.badge-container`.
 
+### Bordes redondeados
+
+El proyecto usa **una sola escala de 4 radios**, definida en `css/style.css` (`:root`). Las variables `--bs-border-radius*` de Bootstrap apuntan a esta escala, así que sus componentes (botones, campos, dropdowns, modales…) la siguen solos.
+
+| Nivel | Variable | Valor | Clase de Bootstrap | Úsalo en |
+|---|---|---|---|---|
+| Pequeño | `--radius-sm` | `0.5rem` | `rounded-1`, `rounded-2` | Badges, miniaturas, íconos, botones de cantidad, paginación, `btn-sm` |
+| Mediano | `--radius-md` | `0.75rem` | `rounded`, `rounded-3` | Botones, campos, selects, toasts, alertas, dropdowns |
+| Grande | `--radius-lg` | `1.25rem` | `rounded-4`, `rounded-5` | Tarjetas, modales, paneles, tablas, secciones e imágenes grandes |
+| Pastilla | `--radius-pill` | `50rem` | `rounded-pill` | Chips, contadores y botones de llamada a la acción redondos |
+
+Reglas:
+
+- **No escribas valores sueltos** (`border-radius: 6px`, `0.25rem`…). Usa `var(--radius-*)` en CSS o la clase de Bootstrap en HTML.
+- Elige el radio según **el tamaño del elemento**: un elemento dentro de otro siempre tiene un radio igual o menor que su contenedor (botón `md` dentro de tarjeta `lg`).
+- `rounded-circle` solo para avatares y elementos cuadrados que deben verse circulares.
+- Los paneles laterales (`offcanvas`) solo redondean el lado que da hacia la página, y en los `input-group` las esquinas internas quedan rectas.
+- `--tp-radius` es un alias antiguo de `--radius-lg`; no lo uses en código nuevo.
+
 ### Imágenes
 
 Las imágenes propias están en `assets/` en formato **WebP** (home, about, login) y el favicon en `.ico`, `.svg` y `apple-touch-icon.png`. Las imágenes de productos son URLs externas guardadas en la base de datos; si fallan se muestra el favicon como reemplazo.

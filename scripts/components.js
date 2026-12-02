@@ -23,10 +23,35 @@ const loadComponent = async (elementId, filePath) => {
 };
 
 /**
+ * Marca en el menú el enlace de la página actual (clase .active + aria-current).
+ * Compara el nombre de la página sin ".html", así funciona tanto con
+ * "/products.html" (Live Server) como con "/products" (Cloudflare quita la extensión).
+ * "/" se trata como "index".
+ */
+const nombrePagina = (ruta) =>
+  ruta.split("/").pop().replace(/\.html$/, "") || "index";
+
+const marcarPaginaActiva = () => {
+  const actual = nombrePagina(window.location.pathname);
+
+  document.querySelectorAll("header .navbar .nav-link[href]").forEach((link) => {
+    const destino = nombrePagina(new URL(link.getAttribute("href"), window.location.href).pathname);
+    const activo = destino === actual;
+
+    link.classList.toggle("active", activo);
+    if (activo) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+};
+
+/**
  * Función principal para cargar los componentes comunes
  */
 const loadSharedComponents = async () => {
-  return Promise.all([
+  const resultado = await Promise.all([
     /* Componentes comunes */
     loadComponent("header-component", "./layouts/header.html"),
     loadComponent("footer-component", "./layouts/footer.html"),
@@ -34,6 +59,9 @@ const loadSharedComponents = async () => {
     /* Componentes home page */
     loadComponent("section-hero", "./scripts/pages/home/section-hero.html"),
   ]);
+  // El header ya está en la página: marcamos el enlace activo
+  marcarPaginaActiva();
+  return resultado;
 };
 
 // Cargar automáticamente cuando el DOM esté listo
