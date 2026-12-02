@@ -24,6 +24,7 @@
   height: 64px;
   object-fit: contain;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background-color: var(--bs-tertiary-bg);
 }
 
@@ -31,7 +32,7 @@
   width: 32px;
   height: 32px;
   border: 1px solid var(--bs-border-color);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-sm);
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   line-height: 1;
@@ -64,7 +65,7 @@
   left: 50%;
   z-index: 1100;
   padding: 0.75rem 1.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   background-color: var(--color-brand-primary);
   color: var(--color-text-inverse);
   opacity: 0;

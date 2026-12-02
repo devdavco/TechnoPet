@@ -38,7 +38,7 @@ class OrderComponent extends HTMLElement {
 
         <div class="d-flex align-items-center gap-2">
             <label for="order-select" class="m-0 text-nowrap">Ordenar por:</label>
-            <select id="order-select" class="form-select w-auto">
+            <select id="order-select" class="form-select w-auto" disabled>
                 ${LIST_ORDER.map((o) => `<option value="${o.id}">${o.title}</option>`).join("")}
             </select>
         </div>
@@ -52,6 +52,8 @@ class OrderComponent extends HTMLElement {
 
   renderSummary(desde, hasta, total) {
     const summary = this.querySelector('[data-role="summary"]');
+    // Ya llegaron los productos: habilitamos el orden
+    this.querySelector("select").disabled = false;
 
     if (total === 0) {
       summary.innerHTML = `Mostrando <span class="fw-bold">0</span> de <span class="fw-bold">0</span> productos`;

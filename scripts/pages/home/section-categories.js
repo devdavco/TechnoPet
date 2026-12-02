@@ -13,7 +13,8 @@ class SectionCategories extends HTMLElement {
       .map(
         (item) => `
           <div class="col-12 col-md-6 col-lg-3">
-            <a href="${item.href ?? "#"}" class="category-card d-block h-100">
+            <a href="./products.html?categoria=${encodeURIComponent(item.title)}" class="category-card d-block h-100"
+               aria-label="Ver productos de ${item.title}">
               <div class="d-flex justify-content-between align-items-start mb-4">
                 <div class="category-icon d-flex justify-content-center align-items-center fs-3 rounded-2">
                   <i class="${item.icon}" aria-hidden="true"></i>

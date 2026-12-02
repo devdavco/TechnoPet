@@ -2,6 +2,23 @@ import { PRODUCTOS_POR_PAGINA, pagina, cambiarPagina } from "./catalog-state.js"
 
 // HU-03 Paginación del catálogo
 class CatalogPagination extends HTMLElement {
+  // Mientras cargan los productos: misma paginación, deshabilitada y con números skeleton
+  connectedCallback() {
+    const numero = `<button type="button" class="catalog-page-button" disabled tabindex="-1">
+        <span class="placeholder placeholder-sm" style="width: 0.75rem;"></span>
+      </button>`;
+
+    this.innerHTML = `
+      <div class="catalog-pagination catalog-pagination-loading py-4" aria-hidden="true">
+        <nav class="d-flex justify-content-center flex-wrap gap-2 placeholder-wave">
+          <button type="button" class="catalog-page-button" disabled tabindex="-1">Anterior</button>
+          ${numero}${numero}${numero}
+          <button type="button" class="catalog-page-button" disabled tabindex="-1">Siguiente</button>
+        </nav>
+      </div>
+    `;
+  }
+
   dibujar(total) {
     const totalPaginas = Math.ceil(total / PRODUCTOS_POR_PAGINA);
 

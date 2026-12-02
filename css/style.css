@@ -45,6 +45,27 @@ body {
 
   --color-button-secondary-bg: var(--color-brand-secondary);
   --color-button-secondary-text: var(--color-brand-primary);
+
+  /* =========================
+     4. Bordes redondeados (escala única del proyecto)
+     Usa SIEMPRE una de estas 4 variables (o su clase equivalente):
+       sm   → controles pequeños: badges, miniaturas, íconos, botones de cantidad, paginación
+       md   → botones, campos de formulario, selects, toasts, dropdowns, imágenes dentro de modales
+       lg   → contenedores: tarjetas, modales, paneles, tablas, secciones e imágenes grandes
+       pill → chips, contadores y botones de llamada a la acción redondos
+  ========================= */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 50rem;
+
+  /* Bootstrap usa estas variables en sus componentes: las igualamos a la escala */
+  --bs-border-radius-sm: var(--radius-sm);
+  --bs-border-radius: var(--radius-md);
+  --bs-border-radius-lg: var(--radius-lg);
+  --bs-border-radius-xl: var(--radius-lg);
+  --bs-border-radius-xxl: var(--radius-lg);
+  --bs-border-radius-pill: var(--radius-pill);
 }
 
 .bg-neutral-cream {
@@ -151,7 +172,7 @@ body {
 .category-card {
   padding: 2rem;
   background-color: var(--color-surface);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   color: var(--color-neutral-dark);
   text-decoration: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -241,7 +262,7 @@ body {
   --tp-cream: #FAF6F0;
   --tp-sand: #F1E4CF;
   --tp-navy: #1E2B38;
-  --tp-radius: 1.25rem;
+  --tp-radius: var(--radius-lg); /* alias antiguo: usar --radius-lg */
 
   --bs-body-bg: var(--tp-cream);
   --bs-body-color: var(--tp-navy);
@@ -300,7 +321,7 @@ body {
   background-color: #fff !important;
   border: 0 !important;
   border-top: 5px solid var(--tp-orange) !important;
-  border-radius: var(--tp-radius) !important;
+  border-radius: var(--radius-lg) !important;
   box-shadow: 0 10px 30px rgba(30, 43, 56, 0.12);
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -315,30 +336,69 @@ body {
 .row > div:nth-child(3n + 2) > .card { border-top-color: var(--tp-orange) !important; }
 .row > div:nth-child(3n + 3) > .card { border-top-color: var(--tp-terracotta) !important; }
 
-/* Redondeo general */
-.rounded,
-.rounded-3,
-.rounded-4,
-img.img-fluid {
-  border-radius: var(--tp-radius) !important;
+/* ===== Redondeo general: clases de Bootstrap mapeadas a la escala =====
+   rounded-0        → sin redondeo
+   rounded-1 / -2   → sm
+   rounded / -3     → md
+   rounded-4 / -5   → lg
+   rounded-pill     → pill   |  rounded-circle → círculo (no se toca) */
+.rounded-1,
+.rounded-2 {
+  border-radius: var(--radius-sm) !important;
 }
+.rounded,
+.rounded-3 {
+  border-radius: var(--radius-md) !important;
+}
+.rounded-4,
+.rounded-5,
+img.img-fluid:not(.rounded-circle):not(.rounded-pill) {
+  border-radius: var(--radius-lg) !important;
+}
+.rounded-pill {
+  border-radius: var(--radius-pill) !important;
+}
+.rounded-circle {
+  border-radius: 50% !important;
+}
+
+/* Componentes */
+.btn,
 .form-control,
 .form-select,
-.btn {
-  border-radius: 0.75rem;
+.input-group-text,
+.dropdown-menu,
+.toast,
+.alert {
+  border-radius: var(--radius-md);
 }
-.input-group > .form-control {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+.btn-sm {
+  border-radius: var(--radius-sm);
 }
-.input-group > .btn {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+.badge {
+  border-radius: var(--radius-sm);
 }
 .modal-content,
-.offcanvas,
 .table-responsive {
-  border-radius: var(--tp-radius);
+  border-radius: var(--radius-lg);
+}
+/* Paneles laterales: solo se redondea el lado que queda hacia la página */
+.offcanvas.offcanvas-end {
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+.offcanvas.offcanvas-start {
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+/* Grupos (campo + botón): las esquinas internas quedan rectas */
+.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-feedback):not(.invalid-feedback) {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+.input-group:not(.has-validation) > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu),
+.input-group.has-validation > :nth-last-child(n + 3):not(.dropdown-toggle):not(.dropdown-menu) {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
 }
 
 /* Campos */
@@ -548,7 +608,7 @@ body {
    y el espacio sobrante se rellena con la misma imagen desenfocada.
 ========================= */
 .hero-carousel {
-  border-radius: var(--bs-border-radius-lg, 0.5rem);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: 0 0.5rem 1.5rem rgba(10, 63, 64, 0.15);
 }
@@ -588,4 +648,71 @@ body {
   background-size: 55%;
   width: 2.5rem;
   height: 2.5rem;
+}
+
+/* =========================
+   Skeleton de tarjetas de producto (home: productos destacados)
+   Se apoya en .placeholder / .placeholder-wave de Bootstrap 5.3
+========================= */
+.skeleton-card {
+  pointer-events: none;
+}
+.skeleton-card:hover {
+  transform: none;
+}
+.skeleton-card .placeholder {
+  background-color: #d9cdbb;
+  border-radius: var(--radius-sm);
+}
+.skeleton-card .bg-light .placeholder {
+  display: block;
+  border-radius: 0;
+  background-color: #e9e1d4;
+}
+.skeleton-card .skeleton-button {
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+}
+
+/* =========================
+   Menú principal: página activa
+   (el header se inserta con components.js, por eso se apunta a <header> y no a #header-component)
+========================= */
+:root {
+  --color-nav-active: #05b2ad;
+}
+header .navbar .nav-link.active,
+header .navbar .nav-link[aria-current="page"] {
+  color: var(--color-nav-active) !important;
+  font-weight: 700;
+  position: relative;
+}
+/* Rayita debajo del enlace activo (solo en escritorio, donde el menú es horizontal) */
+@media (min-width: 992px) {
+  header .navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 60%;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-nav-active);
+  }
+}
+
+/* Estados de carga del catálogo (filtros y paginación deshabilitados) */
+.filters-loading .placeholder,
+.catalog-pagination-loading .placeholder {
+  background-color: #d9cdbb;
+  border-radius: var(--radius-sm);
+}
+.filters-loading fieldset:disabled .form-check-label,
+.filters-loading fieldset:disabled h2,
+.filters-loading fieldset:disabled .btn-link {
+  opacity: 0.6;
+}
+.catalog-pagination-loading .catalog-page-button:disabled {
+  cursor: progress;
 }
