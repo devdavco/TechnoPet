@@ -5,7 +5,7 @@ const ES_LOCAL = ["localhost", "127.0.0.1"].includes(window.location.hostname);
 const API_LOCAL = "http://localhost:8080/api";
 const API_PRODUCCION = "https://p01--technotpet--hdlxpkfybyqg.code.run/api"; // TODO: URL pública del backend desplegado
 
-export const API_URL = API_PRODUCCION;
+export const API_URL = ES_LOCAL ? API_LOCAL : API_PRODUCCION;
 
 // Misma clave que usan auth.js y admin-guard.js para guardar la sesión
 export const CLAVE_SESION = "technopet-session";
